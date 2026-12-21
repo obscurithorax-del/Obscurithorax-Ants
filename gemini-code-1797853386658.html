@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Links & Recomendações</title>
+  <meta name="description" content="Central de recomendações e links selecionados." />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-hover: #263449;
+      --border: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --accent-text: #0f172a;
+      --badge-bg: rgba(56, 189, 248, 0.12);
+      --badge-text: #7dd3fc;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 16px 32px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 720px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 24px rgba(14, 165, 233, 0.25);
+    }
+
+    header h1 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* Filtros */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Lista de cards */
+    .links-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .card:hover {
+      background: var(--surface-hover);
+      border-color: rgba(56, 189, 248, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .card.hidden {
+      display: none;
+    }
+
+    .card-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .card-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .card-btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--accent);
+      color: var(--accent-text);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 10px 18px;
+      border-radius: 10px;
+      transition: background-color 0.18s ease, transform 0.12s ease;
+      white-space: nowrap;
+    }
+
+    .card-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .card-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Rodapé */
+    footer {
+      margin-top: 36px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 18px;
+      width: 100%;
+    }
+
+    footer p + p {
+      margin-top: 6px;
+    }
+
+    /* Responsividade mobile */
+    @media (max-width: 560px) {
+      body {
+        padding: 28px 14px 24px;
+      }
+
+      .card {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+        padding: 16px;
+      }
+
+      .card-btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="container">
+    <header>
+      <div class="avatar">DL</div>
+      <h1>Links & Recomendações</h1>
+      <p>Produtos, ferramentas e equipamentos que eu uso ou recomendo. Tudo organizado em um só lugar.</p>
+    </header>
+
+    <!-- Filtros por categoria -->
+    <nav class="filters" aria-label="Filtrar por categoria">
+      <button class="filter-btn active" data-filter="todos">Todos</button>
+      <button class="filter-btn" data-filter="equipamentos">Equipamentos</button>
+      <button class="filter-btn" data-filter="ferramentas">Ferramentas</button>
+      <button class="filter-btn" data-filter="livros">Livros & Guias</button>
+    </nav>
+
+    <!-- Lista de links de afiliados -->
+    <section class="links-grid" aria-label="Lista de recomendações">
+
+      <article class="card" data-category="equipamentos">
+        <div class="card-info">
+          <div class="card-meta">
+            <span class="badge">Equipamentos</span>
+          </div>
+          <h2 class="card-title">Nome do Produto 1</h2>
+          <p class="card-desc">Descrição curta e direta explicando por que vale a pena e para que serve.</p>
+        </div>
+        <a
+          href="https://SEU-LINK-DE-AFILIADO-1.com"
+          target="_blank"
+          rel="noopener noreferrer sponsored"
+          class="card-btn"
+        >
+          Ver oferta →
+        </a>
+      </article>
+
+      <article class="card" data-category="ferramentas">
+        <div class="card-info">
+          <div class="card-meta">
+            <span class="badge">Ferramentas</span>
+          </div>
+          <h2 class="card-title">Nome do Produto 2</h2>
+          <p class="card-desc">Outra recomendação objetiva com foco no custo-benefício e facilidade de uso.</p>
+        </div>
+        <a
+          href="https://SEU-LINK-DE-AFILIADO-2.com"
+          target="_blank"
+          rel="noopener noreferrer sponsored"
+          class="card-btn"
+        >
+          Acessar →
+        </a>
+      </article>
+
+      <article class="card" data-category="livros">
+        <div class="card-info">
+          <div class="card-meta">
+            <span class="badge">Livros & Guias</span>
+          </div>
+          <h2 class="card-title">Nome do Livro ou Guia</h2>
+          <p class="card-desc">Resumo rápido do que você vai aprender ou encontrar nesse material.</p>
+        </div>
+        <a
+          href="https://SEU-LINK-DE-AFILIADO-3.com"
+          target="_blank"
+          rel="noopener noreferrer sponsored"
+          class="card-btn"
+        >
+          Conferir →
+        </a>
+      </article>
+
+    </section>
+
+    <footer>
+      <p>Aviso de transparência: alguns links acima são links de afiliado. Comprando por eles, você não paga nada a mais e ajuda a manter o projeto.</p>
+      <p>© <span id="ano"></span> — Todos os direitos reservados.</p>
+    </footer>
+  </main>
+
+  <script>
+    // Atualiza o ano automaticamente
+    document.getElementById("ano").textContent = new Date().getFullYear();
+
+    // Lógica simples de filtro por categoria
+    const botoes = document.querySelectorAll(".filter-btn");
+    const cards = document.querySelectorAll(".card");
+
+    botoes.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        botoes.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        const filtro = btn.getAttribute("data-filter");
+
+        cards.forEach((card) => {
+          const categoria = card.getAttribute("data-category");
+          if (filtro === "todos" || categoria === filtro) {
+            card.classList.remove("hidden");
+          } else {
+            card.classList.add("hidden");
+          }
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
