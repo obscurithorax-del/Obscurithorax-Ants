@@ -8,16 +8,17 @@
   <style>
     :root {
       --bg: #0f172a;
-      --surface: #1e293b;
-      --surface-hover: #263449;
+      --surface: rgba(30, 41, 59, 0.88);
+      --surface-hover: rgba(38, 52, 73, 0.95);
       --border: #334155;
       --text: #f8fafc;
       --text-muted: #94a3b8;
       --accent: #38bdf8;
       --accent-hover: #0ea5e9;
       --accent-text: #0f172a;
-      --badge-bg: rgba(56, 189, 248, 0.12);
+      --badge-bg: rgba(56, 189, 248, 0.14);
       --badge-text: #7dd3fc;
+      --yt: #ff0033;
       --radius: 14px;
     }
 
@@ -37,6 +38,33 @@
       flex-direction: column;
       align-items: center;
       padding: 40px 16px 32px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Vídeo de fundo opcional + camada de leitura */
+    .bg-video-wrap {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .bg-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.22;
+      filter: saturate(0.85) contrast(1.05);
+    }
+
+    .bg-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: radial-gradient(circle at top, rgba(15, 23, 42, 0.55), rgba(15, 23, 42, 0.94) 72%);
     }
 
     .container {
@@ -74,7 +102,7 @@
     header p {
       color: var(--text-muted);
       font-size: 0.95rem;
-      max-width: 520px;
+      max-width: 540px;
       margin: 0 auto;
     }
 
@@ -125,6 +153,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
+      backdrop-filter: blur(8px);
       transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
     }
 
@@ -199,8 +228,47 @@
       background: var(--accent-hover);
     }
 
+    .channel-box {
+      margin-top: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .channel-box h2 {
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .channel-box p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .yt-btn {
+      flex-shrink: 0;
+      text-decoration: none;
+      background: var(--yt);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 10px 18px;
+      border-radius: 10px;
+      white-space: nowrap;
+      transition: opacity 0.18s ease;
+    }
+
+    .yt-btn:hover {
+      opacity: 0.9;
+    }
+
     footer {
-      margin-top: 36px;
+      margin-top: 32px;
       text-align: center;
       font-size: 0.8rem;
       color: var(--text-muted);
@@ -214,7 +282,8 @@
     }
 
     @media (max-width: 600px) {
-      .card {
+      .card,
+      .channel-box {
         flex-direction: column;
         align-items: stretch;
       }
@@ -224,13 +293,30 @@
         height: 170px;
       }
 
-      .card-btn {
+      .card-btn,
+      .yt-btn {
         width: 100%;
+        text-align: center;
       }
     }
   </style>
 </head>
 <body>
+  <div class="bg-video-wrap" aria-hidden="true">
+    <video
+      class="bg-video"
+      autoplay
+      muted
+      loop
+      playsinline
+      onloadeddata="this.style.display='block'"
+      onerror="this.parentElement.style.display='none'"
+    >
+      <source src="fundo-formigas.mp4" type="video/mp4" />
+    </video>
+  </div>
+  <div class="bg-overlay" aria-hidden="true"></div>
+
   <main class="container">
     <header>
       <div class="avatar">OA</div>
@@ -289,6 +375,28 @@
         </a>
       </article>
 
+      <article class="card" data-category="formigueiros">
+        <img
+          src="fundacao-2.jpg"
+          alt="Fundação 2 para formigas rainhas grandes"
+          class="thumb"
+          onerror="this.style.display='none'"
+        />
+        <div class="card-info">
+          <span class="badge">Formigueiros</span>
+          <h2 class="card-title">Fundação 2 (rainhas > 10 mm)</h2>
+          <p class="card-desc">Referência na faixa de 1 cm+ para rainhas grandes; vale conferir a altura livre interna das câmaras.</p>
+        </div>
+        <a
+          href="https://s.click.aliexpress.com/e/_c3zYQv9L"
+          target="_blank"
+          rel="noopener noreferrer sponsored"
+          class="card-btn"
+        >
+          Ver oferta →
+        </a>
+      </article>
+
       <article class="card" data-category="gravacao">
         <img
           src="lente.png"
@@ -334,8 +442,23 @@
       </article>
     </section>
 
+    <section class="channel-box" aria-label="Canal no YouTube">
+      <div>
+        <h2>Acompanhe no YouTube</h2>
+        <p>Shorts, colônias e testes práticos em @obscurithoraxants.</p>
+      </div>
+      <a
+        href="https://youtube.com/@obscurithoraxants?si=G0tQOVyDO1vlskbf"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="yt-btn"
+      >
+        Abrir canal →
+      </a>
+    </section>
+
     <footer>
-      <p>Aviso de transparência: os links acima são links de afiliado do AliExpress.</p>
+      <p>Aviso de transparência: os links de produtos acima são links de afiliado do AliExpress.</p>
       <p>© <span id="ano"></span> Obscurithorax Ants.</p>
     </footer>
   </main>
@@ -359,8 +482,5 @@
       });
     });
   </script>
-</body>
-</html>
-
 </body>
 </html>
