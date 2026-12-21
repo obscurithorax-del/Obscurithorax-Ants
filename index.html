@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Links & Recomendações</title>
-  <meta name="description" content="Central de recomendações e links selecionados." />
+  <title>Obscurithorax Ants — Recomendações</title>
+  <meta name="description" content="Formigueiros, fundação e lentes para gravação selecionados." />
   <style>
     :root {
       --bg: #0f172a;
@@ -41,7 +41,7 @@
 
     .container {
       width: 100%;
-      max-width: 720px;
+      max-width: 760px;
     }
 
     header {
@@ -57,7 +57,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.75rem;
+      font-size: 1.5rem;
       font-weight: 700;
       color: #fff;
       margin-bottom: 14px;
@@ -74,11 +74,10 @@
     header p {
       color: var(--text-muted);
       font-size: 0.95rem;
-      max-width: 480px;
+      max-width: 520px;
       margin: 0 auto;
     }
 
-    /* Filtros */
     .filters {
       display: flex;
       flex-wrap: wrap;
@@ -111,7 +110,6 @@
       font-weight: 600;
     }
 
-    /* Lista de cards */
     .links-grid {
       display: flex;
       flex-direction: column;
@@ -122,11 +120,11 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px 20px;
+      padding: 16px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 18px;
+      gap: 16px;
       transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
     }
 
@@ -140,19 +138,23 @@
       display: none;
     }
 
+    .thumb {
+      width: 84px;
+      height: 84px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
     .card-info {
       flex: 1;
       min-width: 0;
     }
 
-    .card-meta {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-
     .badge {
+      display: inline-block;
       font-size: 0.72rem;
       font-weight: 600;
       text-transform: uppercase;
@@ -161,6 +163,7 @@
       border-radius: 6px;
       background: var(--badge-bg);
       color: var(--badge-text);
+      margin-bottom: 6px;
     }
 
     .card-title {
@@ -196,11 +199,6 @@
       background: var(--accent-hover);
     }
 
-    .card-btn:active {
-      transform: scale(0.97);
-    }
-
-    /* Rodapé */
     footer {
       margin-top: 36px;
       text-align: center;
@@ -215,17 +213,15 @@
       margin-top: 6px;
     }
 
-    /* Responsividade mobile */
-    @media (max-width: 560px) {
-      body {
-        padding: 28px 14px 24px;
-      }
-
+    @media (max-width: 600px) {
       .card {
         flex-direction: column;
         align-items: stretch;
-        gap: 14px;
-        padding: 16px;
+      }
+
+      .thumb {
+        width: 100%;
+        height: 170px;
       }
 
       .card-btn {
@@ -235,35 +231,34 @@
   </style>
 </head>
 <body>
-
   <main class="container">
     <header>
-      <div class="avatar">DL</div>
-      <h1>Links & Recomendações</h1>
-      <p>Produtos, ferramentas e equipamentos que eu uso ou recomendo. Tudo organizado em um só lugar.</p>
+      <div class="avatar">OA</div>
+      <h1>Obscurithorax Ants</h1>
+      <p>Formigueiros, setups de fundação e lentes para gravação selecionados via AliExpress.</p>
     </header>
 
-    <!-- Filtros por categoria -->
     <nav class="filters" aria-label="Filtrar por categoria">
       <button class="filter-btn active" data-filter="todos">Todos</button>
-      <button class="filter-btn" data-filter="equipamentos">Equipamentos</button>
-      <button class="filter-btn" data-filter="ferramentas">Ferramentas</button>
-      <button class="filter-btn" data-filter="livros">Livros & Guias</button>
+      <button class="filter-btn" data-filter="formigueiros">Formigueiros</button>
+      <button class="filter-btn" data-filter="gravacao">Gravação</button>
     </nav>
 
-    <!-- Lista de links de afiliados -->
     <section class="links-grid" aria-label="Lista de recomendações">
-
-      <article class="card" data-category="equipamentos">
+      <article class="card" data-category="formigueiros">
+        <img
+          src="imagens/formigueiro-maduro.jpg"
+          alt="Formigueiro maduro"
+          class="thumb"
+          onerror="this.style.display='none'"
+        />
         <div class="card-info">
-          <div class="card-meta">
-            <span class="badge">Equipamentos</span>
-          </div>
-          <h2 class="card-title">Nome do Produto 1</h2>
-          <p class="card-desc">Descrição curta e direta explicando por que vale a pena e para que serve.</p>
+          <span class="badge">Formigueiros</span>
+          <h2 class="card-title">Formigueiro maduro</h2>
+          <p class="card-desc">Opção para colônias maiores e em expansão com mais espaço útil.</p>
         </div>
         <a
-          href="https://SEU-LINK-DE-AFILIADO-1.com"
+          href="https://s.click.aliexpress.com/e/_c45bcACB"
           target="_blank"
           rel="noopener noreferrer sponsored"
           class="card-btn"
@@ -272,55 +267,82 @@
         </a>
       </article>
 
-      <article class="card" data-category="ferramentas">
+      <article class="card" data-category="formigueiros">
+        <img
+          src="imagens/fundacao.jpg"
+          alt="Formigueiro para fundação"
+          class="thumb"
+          onerror="this.style.display='none'"
+        />
         <div class="card-info">
-          <div class="card-meta">
-            <span class="badge">Ferramentas</span>
-          </div>
-          <h2 class="card-title">Nome do Produto 2</h2>
-          <p class="card-desc">Outra recomendação objetiva com foco no custo-benefício e facilidade de uso.</p>
+          <span class="badge">Formigueiros</span>
+          <h2 class="card-title">Para sua fundação</h2>
+          <p class="card-desc">Estrutura compacta indicada para rainhas recém-capturadas e início de colônia.</p>
         </div>
         <a
-          href="https://SEU-LINK-DE-AFILIADO-2.com"
+          href="https://s.click.aliexpress.com/e/_c44jXojn"
           target="_blank"
           rel="noopener noreferrer sponsored"
           class="card-btn"
         >
-          Acessar →
+          Ver oferta →
         </a>
       </article>
 
-      <article class="card" data-category="livros">
+      <article class="card" data-category="gravacao">
+        <img
+          src="imagens/lente.jpg"
+          alt="Lente para gravação"
+          class="thumb"
+          onerror="this.style.display='none'"
+        />
         <div class="card-info">
-          <div class="card-meta">
-            <span class="badge">Livros & Guias</span>
-          </div>
-          <h2 class="card-title">Nome do Livro ou Guia</h2>
-          <p class="card-desc">Resumo rápido do que você vai aprender ou encontrar nesse material.</p>
+          <span class="badge">Gravação</span>
+          <h2 class="card-title">Lente para gravação</h2>
+          <p class="card-desc">Acessório para capturas de perto e vídeos curtos com mais detalhe.</p>
         </div>
         <a
-          href="https://SEU-LINK-DE-AFILIADO-3.com"
+          href="https://s.click.aliexpress.com/e/_c3wVaEov"
           target="_blank"
           rel="noopener noreferrer sponsored"
           class="card-btn"
         >
-          Conferir →
+          Ver oferta →
         </a>
       </article>
 
+      <article class="card" data-category="formigueiros">
+        <img
+          src="imagens/especies-lentas.jpg"
+          alt="Formigueiro para espécies lentas"
+          class="thumb"
+          onerror="this.style.display='none'"
+        />
+        <div class="card-info">
+          <span class="badge">Formigueiros</span>
+          <h2 class="card-title">Formigueiro de espécies lentas</h2>
+          <p class="card-desc">Formato pensado para espécies de crescimento gradual ou manejo mais calmo.</p>
+        </div>
+        <a
+          href="https://s.click.aliexpress.com/e/_c2wNX4FR"
+          target="_blank"
+          rel="noopener noreferrer sponsored"
+          class="card-btn"
+        >
+          Ver oferta →
+        </a>
+      </article>
     </section>
 
     <footer>
-      <p>Aviso de transparência: alguns links acima são links de afiliado. Comprando por eles, você não paga nada a mais e ajuda a manter o projeto.</p>
-      <p>© <span id="ano"></span> — Todos os direitos reservados.</p>
+      <p>Aviso de transparência: os links acima são links de afiliado do AliExpress.</p>
+      <p>© <span id="ano"></span> Obscurithorax Ants.</p>
     </footer>
   </main>
 
   <script>
-    // Atualiza o ano automaticamente
     document.getElementById("ano").textContent = new Date().getFullYear();
 
-    // Lógica simples de filtro por categoria
     const botoes = document.querySelectorAll(".filter-btn");
     const cards = document.querySelectorAll(".card");
 
@@ -330,18 +352,15 @@
         btn.classList.add("active");
 
         const filtro = btn.getAttribute("data-filter");
-
         cards.forEach((card) => {
           const categoria = card.getAttribute("data-category");
-          if (filtro === "todos" || categoria === filtro) {
-            card.classList.remove("hidden");
-          } else {
-            card.classList.add("hidden");
-          }
+          card.classList.toggle("hidden", filtro !== "todos" && categoria !== filtro);
         });
       });
     });
   </script>
+</body>
+</html>
 
 </body>
 </html>
